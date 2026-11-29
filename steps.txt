@@ -1,0 +1,24 @@
+SOURCE
+- Striver A2Z playlist
+
+VIDEO?
+- use yt-dlp to scrape youtube video (not in video format, in audio format)
+- striver's lecture is in english 
+- audio ---> text = you can use whisper for that but it needs GPU (will take 1-2 days to convert all audio to text)
+
+GOT THE TEXT
+- do chunking (don't convert it to fully RAG) (for ex- do chunk of every 75 seconds)
+- after that, do embedding using miniLm
+- then upload to qdrantDB
+- then user asks a query, convert that query to array
+- then ask to qdrant for the similar text (get the top-5)
+- give that to your llm
+- then llm will give answer with the video
+- then give an option to play the video too
+
+
+NOW, HOW TO GET THE VIDEO?
+- while extracting the audio, maintain the video id and time stamps
+- ex - chunk-1: the best way to start dsa (00:00)
+     - chunk-2: the best way to start dsa (01:15)
+- use ai for this
